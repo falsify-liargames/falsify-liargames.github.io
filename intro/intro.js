@@ -41,8 +41,8 @@
     "#intro .sub{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:min(3.2vw,5.6vh);text-shadow:0 0 6px #000,0 0 3px #000;transition:opacity .4s;opacity:0}" +
     "" +
     "#intro .lid{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.4s ease-in-out}" +
-    "#intro .start{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:min(3vw,5vh)}" +
-    "#intro .skip{position:absolute;right:18px;top:14px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:6px;padding:7px 14px;font-family:inherit;font-size:17px;cursor:pointer}";
+    "#intro .start{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:max(30px,min(4.6vw,7.5vh))}" +
+    "#intro .skip{position:absolute;right:18px;top:14px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:6px;padding:7px 14px;font-family:inherit;font-size:20px;cursor:pointer}";
 
   var root, box, imgs = [], sub, lidT, lidB, ac, master, music, timers = [], started = false;
 
