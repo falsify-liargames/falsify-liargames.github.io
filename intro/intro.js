@@ -19,10 +19,10 @@
     { img: "truth",  t: 4.5, zoom: [1.03, 1.00], sub: "(진리는… 그저 고양이일 뿐.)", fx: function () { } },
     { img: "choose", t: 4.5, zoom: [1.00, 1.03], sub: "너. 네가 선택받았다.", fx: function () { } },
     { img: "celebrate", t: 5.0, zoom: [1.02, 1.00], sub: "제가요?! 제가 선택받았어요!", fx: function () { } },
-    { img: "door",   t: 4.0, zoom: [1.00, 1.02], fx: function () { slam(2.2); shake(2.2); } },
+    { img: "door",   t: 4.0, zoom: [1.00, 1.02], fx: function () { file(1.9, "door"); shake(3.7); } },
     { img: "eyes",   t: 4.5, zoom: [1.00, 1.07], fx: function () { } },
     { img: "cat",    t: 3.6, zoom: [1.00, 1.05], sub: "안 돼…! 안 돼!!", fx: function () { shake(2.6); slam(2.9); } },
-    { img: "joy",    t: 7.0, zoom: [1.00, 1.01], sub: "우리는 구원받았다!", subAt: 3.6, fx: function () { hush(); bell(0.8, 1); bell(2.2, 0.8); later(3.4, resume); } },
+    { img: "joy",    t: 7.0, zoom: [1.00, 1.01], sub: "우리는 구원받았다!", subAt: 3.6, fx: function () { hush(); bell(0, 1); bell(1.4, 0.8); later(3.4, resume); } },
     { img: "sip",    t: 4.0, zoom: [1.00, 1.02], sub: "오늘도 평온한 하루군.", fx: function () { resume(); } },
     { img: "milk",   t: 3.0, zoom: [1.02, 1.03], fx: function () { } },
     { img: "dagger", t: 2.8, zoom: [1.00, 1.04], fx: function () { hush(); file(2.3, "slash"); } },
@@ -118,7 +118,7 @@
   function wind(at, dur) { noise(at, dur, 0.10, "bandpass", 350, 2, 650, dur * 0.4); }
   function drag(at, dur) { for (var x = 0; x < dur; x += 0.5) noise(at + x, 0.42, 0.22, "bandpass", 500 + Math.random() * 200, 1.5, 260, 0.15); }
   function clatter(at) { for (var i = 0; i < 18; i++) { var t = at + Math.random() * Math.random() * 1.2; noise(t, 0.08, 0.2, "bandpass", 400 + Math.random() * 3000, 3); if (i % 3 === 0) tone(600 + Math.random() * 1800, t, 0.18, 0.08, "square"); } }
-  function file(at, name) { later(at, function () { var a = new Audio("intro/sfx/" + name + ".mp3"); a.play().catch(function () {}); }); }
+  function file(at, name) { later(at, function () { var a = new Audio("intro/sfx/" + name + (name === "door" ? ".wav" : ".mp3")); a.play().catch(function () {}); }); }
 
   function hush() { fadeMusic(0, 0.3); }
   function resume() { fadeMusic(0.6, 1.0); }
@@ -165,7 +165,7 @@
     started = true;
     root.querySelector(".start").remove();
     setupAudio();
-    music = new Audio("intro/music.mp3"); music.loop = true; music.volume = 0.6; music.play().catch(function () {});
+    music = preMusic; music.currentTime = 0; music.loop = true; music.volume = 0.6; music.play().catch(function () {});
     show(0);
   }
 
@@ -189,6 +189,8 @@
   }
 
   ["keydown", "keyup", "keypress"].forEach(function (n) { window.addEventListener(n, block, true); });
+
+  var preMusic = new Audio("intro/music.mp3"); preMusic.preload = "auto";   // 클릭하자마자 처음부터 나오게 미리 받는다
 
   function build() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
