@@ -33,15 +33,16 @@
     { img: "dump",   t: 7.5, zoom: [1.00, 1.03], close: true, fx: function () { thud(0.5); shake(0.6); bell(5.8, 1); } }
   ];
 
-  var css = "@font-face{font-family:'FalsifyInk';src:url('intro/ink.ttf') format('truetype')}" +
-    "#intro{position:fixed;inset:0;z-index:99999;background:#000;color:#fff;font-family:'FalsifyInk','Malgun Gothic',sans-serif;overflow:hidden;cursor:pointer;user-select:none}" +
+  var css = "@import url('https://fonts.googleapis.com/css2?family=Song+Myung&display=swap');" +
+    "#intro{position:fixed;inset:0;z-index:99999;background:#000;color:#fff;font-family:'Song Myung','Nanum Myeongjo',Batang,serif;overflow:hidden;cursor:pointer;user-select:none}" +
     "#intro .box{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);height:min(56.25vw,100vh);transform:translate(-50%,-50%);overflow:hidden}" +
     "#intro img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0}" +
     "#intro .sub{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:min(3.2vw,5.6vh);text-shadow:0 0 6px #000,0 0 3px #000;transition:opacity .4s;opacity:0}" +
     "" +
     "#intro .lid{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.4s ease-in-out}" +
     "#intro .start{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:max(30px,min(4.6vw,7.5vh))}" +
-    "#intro .skip{position:absolute;right:18px;top:14px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:6px;padding:7px 14px;font-family:inherit;font-size:20px;cursor:pointer}";
+    "#intro .skip{position:absolute;right:18px;top:14px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:6px;padding:7px 14px;font-family:'Song Myung','Nanum Myeongjo',Batang,serif;font-size:20px;cursor:pointer}";
+  css += "#intro,#intro button{font-family:'Song Myung','Nanum Myeongjo',Batang,serif!important;letter-spacing:.08em}";
 
   var root, box, imgs = [], sub, lidT, lidB, ac, master, music, timers = [], started = false;
 
