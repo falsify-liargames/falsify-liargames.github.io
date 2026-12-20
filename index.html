@@ -11,6 +11,8 @@ html,body{margin:0;height:100%;background:#0d0a10;overflow:hidden}
 #unity-container,#unity-container.unity-desktop,#unity-container.unity-mobile{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(100vw,177.78vh)!important;height:min(100vh,56.25vw)!important}
 #unity-canvas{width:100%!important;height:100%!important}
 #unity-footer{display:none!important}
+body{background:transparent!important}
+body::before{content:'';position:fixed;inset:-40px;z-index:-1;background:url(thumbnail.png) center/cover;filter:blur(22px) brightness(.4)}
 </style>
 <script>
 addEventListener('contextmenu',function(e){e.preventDefault();});
