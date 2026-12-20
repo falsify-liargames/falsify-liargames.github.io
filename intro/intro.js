@@ -15,22 +15,22 @@
 
   // img: intro/<이름>.jpg, t: 초, sub: 자막, zoom: 시작→끝 확대, fx: 효과음 (함수는 아래에 있다)
   var SCENES = [
-    { img: "sermon", t: 6.0, zoom: [1.00, 1.02], sub: "형제자매여! 진리께서 너희를 부르신다!", fx: function () { bell(3.8, 0.5); } },
-    { img: "truth",  t: 4.5, zoom: [1.03, 1.00], sub: "(진리는… 그저 고양이일 뿐.)", fx: function () { heart(0.3); heart(1.6); heart(2.9); } },
+    { img: "sermon", t: 6.0, zoom: [1.00, 1.02], sub: "형제자매여! 진리께서 너희를 부르신다!", fx: function () { } },
+    { img: "truth",  t: 4.5, zoom: [1.03, 1.00], sub: "(진리는… 그저 고양이일 뿐.)", fx: function () { } },
     { img: "choose", t: 4.5, zoom: [1.00, 1.03], sub: "너. 네가 선택받았다.", fx: function () { } },
-    { img: "celebrate", t: 5.0, zoom: [1.02, 1.00], sub: "제가요?! 제가 선택받았어요!", fx: function () { steps(1.5, 6, 0.5); } },
+    { img: "celebrate", t: 5.0, zoom: [1.02, 1.00], sub: "제가요?! 제가 선택받았어요!", fx: function () { } },
     { img: "door",   t: 4.0, zoom: [1.00, 1.02], fx: function () { slam(2.2); shake(2.2); } },
-    { img: "eyes",   t: 4.5, zoom: [1.00, 1.07], fx: function () { drip(0.4); drip(1.5); heart(1.2); heart(2.2); heart(3.0); heart(3.6); } },
-    { img: "cat",    t: 3.6, zoom: [1.00, 1.05], sub: "안 돼…! 안 돼!!", fx: function () { steps(0.4, 5, 0.16); shake(2.6); slam(2.9); } },
+    { img: "eyes",   t: 4.5, zoom: [1.00, 1.07], fx: function () { } },
+    { img: "cat",    t: 3.6, zoom: [1.00, 1.05], sub: "안 돼…! 안 돼!!", fx: function () { shake(2.6); slam(2.9); } },
     { img: "joy",    t: 7.0, zoom: [1.00, 1.01], sub: "우리는 구원받았다!", subAt: 3.6, fx: function () { hush(); bell(0.8, 1); bell(2.2, 0.8); later(3.4, resume); } },
-    { img: "sip",    t: 4.0, zoom: [1.00, 1.02], sub: "오늘도 평온한 하루군.", fx: function () { resume(); pour(0.2, 1.0); sip(1.8); } },
-    { img: "milk",   t: 3.0, zoom: [1.02, 1.03], fx: function () { sip(0.2); steps(0.3, 4, 0.55); heart(1.6); heart(2.4); } },
-    { img: "dagger", t: 2.8, zoom: [1.00, 1.04], fx: function () { hush(); heart(0.1); heart(0.8); heart(1.5); file(2.3, "slash"); } },
-    { img: "strike", t: 2.8, zoom: [1.03, 1.00], fx: function () { file(0, "stab"); flash(0.05, "#900"); shake(0.05); splash(0.25); bowl(0.9); } },
-    { img: "spill",  t: 5.0, zoom: [1.04, 1.01], fx: function () { thud(0.1); splash(0.4); resume(); heart(1.6); heart(2.9); drip(3.6); drip(4.3); } },
-    { img: "under",  t: 4.5, zoom: [1.03, 1.00], sub: "용서하십시오, 사제님.", fx: function () { heart(0.4); heart(1.9); heart(3.4); steps(0.8, 3, 0.7); } },
-    { img: "drag",   t: 5.0, zoom: [1.00, 1.03], sub: "쓰레기장에 버려.", fx: function () { steps(0.2, 9, 0.5); heart(0.8); heart(2.6); heart(4.4); } },
-    { img: "dump",   t: 7.5, zoom: [1.00, 1.03], close: true, fx: function () { thud(0.5); shake(0.6); heart(2.0); heart(3.4); heart(5.0); bell(5.8, 1); } }
+    { img: "sip",    t: 4.0, zoom: [1.00, 1.02], sub: "오늘도 평온한 하루군.", fx: function () { resume(); } },
+    { img: "milk",   t: 3.0, zoom: [1.02, 1.03], fx: function () { } },
+    { img: "dagger", t: 2.8, zoom: [1.00, 1.04], fx: function () { hush(); file(2.3, "slash"); } },
+    { img: "strike", t: 2.8, zoom: [1.03, 1.00], fx: function () { file(0, "stab"); flash(0.05, "#900"); shake(0.05); } },
+    { img: "spill",  t: 5.0, zoom: [1.04, 1.01], fx: function () { thud(0.1); resume(); } },
+    { img: "under",  t: 4.5, zoom: [1.03, 1.00], sub: "용서하십시오, 사제님.", fx: function () { } },
+    { img: "drag",   t: 5.0, zoom: [1.00, 1.03], sub: "쓰레기장에 버려.", fx: function () { } },
+    { img: "dump",   t: 7.5, zoom: [1.00, 1.03], close: true, fx: function () { thud(0.5); shake(0.6); bell(5.8, 1); } }
   ];
 
   var css = "@font-face{font-family:'FalsifyInk';src:url('intro/ink.ttf') format('truetype')}" +
@@ -86,12 +86,8 @@
   }
   function claps(at, dur) { for (var i = 0; i < dur * 14; i++) noise(at + Math.random() * dur, 0.04, 0.05 + Math.random() * 0.08, "bandpass", 1200 + Math.random() * 1800, 1.2); }
   function gasp(at) { for (var i = 0; i < 7; i++) squeak(at + Math.random() * 0.15, 900 + Math.random() * 900, 0.25, 0.05); }
-  function bell(at, v) {                  // 종이 아니라 작은 방울: 딸, 랑
-    [[0, 1], [0.05, 0.6], [0.1, 0.4], [0.26, 0.9], [0.31, 0.5], [0.37, 0.3]].forEach(function (h) {
-      [2794, 3729, 4699, 6271].forEach(function (f, i) {
-        tone(f * (1 + Math.random() * 0.012), at + h[0], 0.55 - i * 0.09, 0.09 * v * h[1] / (i * 0.5 + 1), "sine", 0, 0.002, i === 0);
-      });
-    });
+  function bell(at, v) {                  // 방울 소리 파일
+    later(at, function () { var a = new Audio("intro/sfx/jingle.wav"); a.volume = Math.min(1, v || 1); a.play().catch(function () {}); });
   }
   function chime(at, v) { [1568, 2093, 2637].forEach(function (f, i) { tone(f, at + i * 0.09, 0.9, 0.08 * (v || 1), "sine", 0, 0.005, true); }); }
   function creak(at, dur) {
