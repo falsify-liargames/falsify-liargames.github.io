@@ -74,26 +74,10 @@
     if (endF) fl.frequency.exponentialRampToValueAtTime(endF, t + dur);
     src.connect(fl); fl.connect(env(t, dur, vol, atk || 0.008, wetToo)); src.start(t, Math.random()); src.stop(t + dur + 0.05);
   }
-  // 쥐 울음: 빠르게 올라갔다 내려오는 높은 소리에 떨림을 준다
-  function squeak(at, f, dur, vol) {
-    var t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createOscillator(), vg = ac.createGain();
-    o.type = "triangle";
-    o.frequency.setValueAtTime(f * 0.8, t);
-    o.frequency.exponentialRampToValueAtTime(f * (1.25 + Math.random() * 0.3), t + dur * 0.4);
-    o.frequency.exponentialRampToValueAtTime(f * (0.75 + Math.random() * 0.3), t + dur);
-    v.frequency.value = 28 + Math.random() * 25; vg.gain.value = f * 0.07; v.connect(vg); vg.connect(o.frequency);
-    o.connect(env(t, dur, vol, 0.012, true)); o.start(t); v.start(t); o.stop(t + dur + 0.05); v.stop(t + dur + 0.05);
-  }
-  function speak(at, pitch, n) {          // 대사 = 찍찍 말하기
-    var x = at;
-    for (var i = 0; i < n; i++) {
-      var d = 0.07 + Math.random() * 0.12;
-      squeak(x, 1250 * pitch * (0.85 + Math.random() * 0.35), d, 0.22);
-      x += d + 0.02 + (Math.random() < 0.2 ? 0.14 : 0);
-    }
-  }
+  function squeak() {}                    // 찍찍 소리는 넣지 않는다
+  function speak() {}
   function crowd(at, dur, power) {
-    noise(at, dur, 0.10 * power, "bandpass", 650, 0.7, 900, 0.4);
+    noise(at, dur, 0.16 * power, "bandpass", 500, 0.7, 800, 0.4);
     for (var i = 0; i < dur * 11 * power; i++) squeak(at + Math.random() * dur, 700 + Math.random() * 1500, 0.08 + Math.random() * 0.16, 0.025 + Math.random() * 0.04);
   }
   function claps(at, dur) { for (var i = 0; i < dur * 14; i++) noise(at + Math.random() * dur, 0.04, 0.05 + Math.random() * 0.08, "bandpass", 1200 + Math.random() * 1800, 1.2); }
