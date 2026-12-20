@@ -94,8 +94,8 @@
     for (var x = 0; x < dur; x += 0.045 + Math.random() * 0.05) tone(90 + x * 45 + Math.random() * 25, at + x, 0.07, 0.11, "sawtooth", 0, 0.004, true);
     noise(at, dur, 0.09, "bandpass", 300, 3, 800, 0.3);
   }
-  function slam(at) { noise(at, 0.7, 0.9, "lowpass", 500, 1, 80, 0.004, true); tone(80, at, 1.1, 0.8, "sine", 32, 0.004, true); noise(at, 0.08, 0.3, "highpass", 2000); }
-  function thud(at) { noise(at, 0.3, 0.6, "lowpass", 350, 1, 90); tone(110, at, 0.4, 0.6, "sine", 45); }
+  function slam(at) { tone(95, at, 0.7, 0.8, "sine", 38, 0.004); noise(at, 0.25, 0.35, "lowpass", 180, 0.7, 60); }
+  function thud(at) { tone(110, at, 0.35, 0.65, "sine", 45, 0.004); noise(at, 0.15, 0.25, "lowpass", 200, 0.7, 70); }
   function bowl(at) {                     // 그릇이 떨어져 구르는 소리
     [0, 0.28, 0.47, 0.6, 0.69, 0.76].forEach(function (d, i) {
       var v = 0.3 / (i * 0.7 + 1);
