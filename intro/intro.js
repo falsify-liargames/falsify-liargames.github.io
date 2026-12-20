@@ -22,10 +22,14 @@
     { img: "door",   t: 4.0, zoom: [1.00, 1.08], fx: function () { creak(0, 2.0); crowd(0, 1.6, 0.6); speak(0.4, 1.5, 4); slam(2.2); shake(2.2); } },
     { img: "eyes",   t: 4.5, zoom: [1.00, 1.30], fx: function () { drip(0.4); drip(1.5); drone(0, 4.5); heart(1.2); heart(2.2); heart(3.0); heart(3.6); growl(2.0, 2.4, 0.5); chime(1.0, 0.5); } },
     { img: "cat",    t: 3.6, zoom: [1.00, 1.22], sub: "안 돼…! 안 돼!!", fx: function () { hiss(0, 1.2); growl(0, 3.0, 0.8); speak(0.6, 1.9, 8); steps(0.4, 5, 0.16); hiss(2.3, 1.0); shake(2.6); slam(2.9); } },
-    { img: "bell",   t: 3.6, zoom: [1.25, 1.00], fx: function () { hush(); bell(0.2, 1); bell(1.4, 0.8); } },
+    { img: "outside", t: 4.0, zoom: [1.00, 1.10], fx: function () { hush(); wind(0, 4); bell(1.0, 1); bell(2.3, 0.6); } },
     { img: "joy",    t: 5.0, zoom: [1.08, 1.00], sub: "우리는 구원받았다!", fx: function () { resume(); bell(0, 0.5); crowd(0.3, 4.7, 1.2); claps(0.5, 4.2); speak(1.0, 1.2, 7); bell(2.6, 0.4); } },
-    { img: "milk",   t: 5.0, zoom: [1.00, 1.14], sub: "오늘도 평온한 하루군.", fx: function () { hush(); drip(0.2); pour(0.3, 1.0); speak(1.4, 0.65, 5); sip(3.0); steps(2.6, 3, 0.4); file(4.3, "slash"); file(4.6, "stab"); shake(4.6); flash(4.6, "#800"); } },
-    { img: "spill",  t: 5.0, zoom: [1.18, 1.04], sub: "용서하십시오, 사제님.", fx: function () { thud(0.1); bowl(0.35); splash(0.5); heart(1.6); heart(2.9); speak(2.0, 0.8, 7); drip(3.6); drip(4.3); } },
+    { img: "sip",    t: 4.0, zoom: [1.00, 1.10], sub: "오늘도 평온한 하루군.", fx: function () { resume(); pour(0.2, 1.0); sip(1.8); creak(2.6, 1.0); } },
+    { img: "milk",   t: 3.0, zoom: [1.06, 1.14], fx: function () { sip(0.2); steps(0.3, 4, 0.55); heart(1.6); heart(2.4); } },
+    { img: "dagger", t: 2.8, zoom: [1.00, 1.18], fx: function () { hush(); heart(0.1); heart(0.8); heart(1.5); chime(0.9, 0.6); file(2.3, "slash"); } },
+    { img: "strike", t: 2.8, zoom: [1.12, 1.00], fx: function () { file(0, "stab"); flash(0.05, "#900"); shake(0.05); splash(0.25); bowl(0.9); } },
+    { img: "spill",  t: 5.0, zoom: [1.18, 1.04], fx: function () { thud(0.1); splash(0.4); resume(); heart(1.6); heart(2.9); drip(3.6); drip(4.3); } },
+    { img: "under",  t: 4.5, zoom: [1.14, 1.00], blur: 1.5, sub: "용서하십시오, 사제님.", fx: function () { heart(0.4); heart(1.9); heart(3.4); steps(0.8, 3, 0.7); } },
     { img: "drag",   t: 5.0, zoom: [1.00, 1.12], blur: 2.5, sub: "쓰레기장에 버려.", fx: function () { wind(0, 5); drag(0, 4.6); steps(0.2, 9, 0.5); speak(1.6, 0.6, 5); heart(0.8); heart(2.6); heart(4.4); } },
     { img: "dump",   t: 7.5, zoom: [1.00, 1.14], close: true, fx: function () { wind(0, 7.5); thud(0.5); clatter(0.6); shake(0.6); heart(2.0); heart(3.4); heart(5.0); bell(5.8, 1); } }
   ];
@@ -114,7 +118,7 @@
   function file(at, name) { later(at, function () { var a = new Audio("intro/sfx/" + name + ".mp3"); a.play().catch(function () {}); }); }
 
   function hush() { fadeMusic(0, 0.3); }
-  function resume() { fadeMusic(0.3, 1.0); }
+  function resume() { fadeMusic(0.6, 1.0); }
   function shake(at) {
     later(at, function () { if (box.animate) box.animate([0, 14, -12, 9, -6, 3, 0].map(function (x) { return { translate: x + "px " + (-x / 2) + "px" }; }), { duration: 420 }); });
   }
@@ -158,7 +162,7 @@
     started = true;
     root.querySelector(".start").remove();
     setupAudio();
-    music = new Audio("intro/music.mp3"); music.loop = true; music.volume = 0.3; music.play().catch(function () {});
+    music = new Audio("intro/music.mp3"); music.loop = true; music.volume = 0.6; music.play().catch(function () {});
     show(0);
   }
 
